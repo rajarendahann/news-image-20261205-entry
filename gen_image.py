@@ -209,159 +209,169 @@ def build_front_page():
     
     # 1. Masthead
     canvas.draw_string(20, 16, "THE WORLD IN ONE DAY", scale=2, color=(120, 30, 30))
-    canvas.draw_line(20, 38, 1004, 38, (50, 50, 50), width=2)
+    canvas.draw_line(20, 36, 1004, 36, (50, 50, 50), width=2)
     
-    canvas.draw_string(20, 46, "THURSDAY 3 DECEMBER 2026", scale=4, color=(20, 20, 20))
+    # Huge headline >= 54px: scale=7 gives 56px height per line. Split into two lines to fit width.
+    canvas.draw_string(20, 44, "SATURDAY 5", scale=7, color=(20, 20, 20))
+    canvas.draw_string(20, 104, "DECEMBER 2026", scale=7, color=(20, 20, 20))
     
-    lede = "TODAY: Strait of Hormuz tanker hit; Ukraine strikes kill 24+; November breaks 2C climate record."
-    canvas.draw_string(20, 84, lede, scale=1, color=(60, 60, 60))
-    canvas.draw_line(20, 100, 1004, 100, (150, 150, 150), width=1)
+    # Lede shortened to fit cleanly with plenty of margin
+    lede = "TODAY: Papua riots kill 62; Putin G20 absence; Ukraine struck."
+    canvas.draw_string(20, 168, lede, scale=2, color=(60, 60, 60))
+    canvas.draw_line(20, 188, 1004, 188, (150, 150, 150), width=1)
     
     # 2. Stat boxes row
     stats = [
-        ("MIDDLE EAST", "3"),
-        ("EUROPE", "3"),
+        ("ASIA", "7"),
+        ("MIDDLE EAST", "1"),
+        ("EUROPE", "4"),
         ("AFRICA", "2"),
-        ("AMERICAS", "4"),
-        ("ASIA", "2"),
-        ("GLOBAL", "2"),
-        ("TECH", "3")
+        ("AMERICAS", "2"),
+        ("OCEANIA", "1"),
+        ("GLOBAL", "8")
     ]
     box_w = 138
-    box_h = 36
+    box_h = 32
     start_x = 16
-    start_y = 108
+    start_y = 194
     for i, (region, count) in enumerate(stats):
         bx = start_x + i * (box_w + 2)
         canvas.draw_rect(bx, start_y, box_w, box_h, fill_color=(242, 238, 225), border_color=(180, 175, 165), border_width=1)
-        canvas.draw_string(bx + 6, start_y + 8, region, scale=1, color=(80, 80, 80))
-        canvas.draw_string(bx + box_w - 24, start_y + 8, count, scale=1, color=(160, 40, 40))
+        canvas.draw_string(bx + 4, start_y + 10, region, scale=1, color=(80, 80, 80))
+        canvas.draw_string(bx + box_w - 20, start_y + 8, count, scale=2, color=(160, 40, 40))
         
-    canvas.draw_line(20, 150, 1004, 150, (50, 50, 50), width=2)
+    canvas.draw_line(20, 232, 1004, 232, (50, 50, 50), width=2)
     
-    # 3. Three BIG story cards
+    # 3. Three BIG story cards (headlines shortened to leave >= 8px gap after last char)
     big_stories = [
-        ("MIDDLE EAST", "STRAIT OF HORMUZ: TANKER HIT", 
-         "Another tanker hits Iranian mine in Hormuz. Iran threatens US AI data centers; US shoots down ~a dozen Iranian drones daily.",
+        ("ASIA", "PAPUA RIOTS 62", 
+         "Riots over Papua self-rule kill 62 in Indonesia; security forces deploy as unrest spreads.",
          (220, 210, 210)),
-        ("EUROPE", "UKRAINE: STRIKES KILL 24+", 
-         "Russian strikes kill 24+ in single day. Kyiv opera bassist killed near opera house; Germany summons Russian envoy over embassy.",
+        ("GLOBAL", "PUTIN SKIPS G20", 
+         "Trump says Putin unlikely to attend Florida G20 summit; Russia will send top official instead.",
          (210, 215, 225)),
-        ("GLOBAL", "CLIMATE: NOVEMBER RECORD >2C", 
-         "First month on record >2C above pre-ind. 'Supersized' El Nino forecast to persist into 2027 amid mounting weather extremes.",
+        ("EUROPE", "UKRAINE HIT", 
+         "Ukraine hit in new wave of strikes as Russia criticizes UK and France; German embassy damaged.",
          (210, 225, 210))
     ]
     
     card_w = 324
-    card_h = 145
-    card_y = 158
+    card_h = 165
+    card_y = 240
     for i, (tag, title, text, bg_col) in enumerate(big_stories):
         cx = 16 + i * (card_w + 14)
         canvas.draw_rect(cx, card_y, card_w, card_h, fill_color=bg_col, border_color=(100, 100, 100), border_width=1)
-        canvas.draw_string(cx + 8, card_y + 6, tag, scale=1, color=(120, 40, 40))
-        canvas.draw_string(cx + 8, card_y + 18, title, scale=1, color=(20, 20, 20))
-        canvas.draw_line(cx + 8, card_y + 30, cx + card_w - 8, card_y + 30, (150, 150, 150), width=1)
+        canvas.draw_string(cx + 8, card_y + 8, tag, scale=2, color=(120, 40, 40))
+        canvas.draw_string(cx + 8, card_y + 26, title, scale=2, color=(20, 20, 20))
+        canvas.draw_line(cx + 8, card_y + 46, cx + card_w - 8, card_y + 46, (150, 150, 150), width=1)
         
-        canvas.draw_wrapped_string(cx + 8, card_y + 36, text, max_width=card_w - 16, scale=1, color=(40, 40, 40), line_spacing=3)
+        canvas.draw_wrapped_string(cx + 8, card_y + 54, text, max_width=card_w - 16, scale=2, color=(40, 40, 40), line_spacing=4)
 
-    canvas.draw_line(20, 312, 1004, 312, (50, 50, 50), width=2)
+    canvas.draw_line(20, 412, 1004, 412, (50, 50, 50), width=2)
     
-    # 4. 3x3 Grid of medium cards
+    # 4. Grid of medium cards (10 cards: 3x3 + 1 extra)
     med_stories = [
-        ("GAZA", "Winter storm floods 20,000 displacement tents"),
-        ("AFRICA", "224 migrants die in Mauritania shipwreck to Canary Is."),
-        ("TECH", "Big tech warning: AI threatens RSA & elliptic curves"),
-        ("AMER", "Sanders declares AI emergency, proposes Act"),
-        ("TECH", "Jensen Huang testifies as lawmakers cite lawyer clash"),
-        ("AMER", "Senate & House vote to release more Epstein files"),
-        ("ASIA", "Kim Jong Un ends China visit with economic deals"),
-        ("EUROPE", "NATO foreign ministers meet on Russia threat"),
-        ("AMER", "SCOTUS skeptical of state AR-15 bans")
+        ("AFRICA", "The Gambia holds its presidential election — more than 1.14 million voters at 1,773 polling stations."),
+        ("ASIA", "Kim Jong Un returns home by train after red-carpet state visit to China."),
+        ("AMERICAS", "Nvidia CEO Jensen Huang faces Senate hearing over AI chips smuggled into China."),
+        ("GLOBAL", "UN appeals for $2.8 billion to fight hunger in the Horn of Africa."),
+        ("MIDDLE EAST", "Saudi-led coalition intercepts a cruise missile over Riyadh."),
+        ("GLOBAL", "Torrential winter rains flood displacement camps in Gaza, deepening crisis."),
+        ("EUROPE", "Vatican report finds many nuns and friars abused by superiors."),
+        ("ASIA", "Hong Kong activist Wong appeals his 10-year prison sentence."),
+        ("GLOBAL", "Number of billionaires tops 3,000 for the first time, wealth near $20 trillion."),
+        ("GLOBAL", "Bitcoin tumbles to a two-year low as Wall Street zigzags with Nvidia's stock.")
     ]
     
-    grid_start_y = 322
+    grid_start_y = 420
     grid_w = 324
-    grid_h = 76
+    grid_h = 60
     for idx, (tag, title) in enumerate(med_stories):
         row = idx // 3
         col = idx % 3
         gx = 16 + col * (grid_w + 14)
-        gy = grid_start_y + row * (grid_h + 10)
+        gy = grid_start_y + row * (grid_h + 6)
         
         canvas.draw_rect(gx, gy, grid_w, grid_h, fill_color=(245, 243, 235), border_color=(180, 175, 165), border_width=1)
-        canvas.draw_string(gx + 8, gy + 6, f"[{tag}]", scale=1, color=(100, 40, 40))
-        canvas.draw_wrapped_string(gx + 8, gy + 18, title, max_width=grid_w - 16, scale=1, color=(30, 30, 30), line_spacing=2)
+        canvas.draw_string(gx + 6, gy + 4, f"[{tag}]", scale=1, color=(100, 40, 40))
+        canvas.draw_wrapped_string(gx + 6, gy + 15, title, max_width=grid_w - 12, scale=1, color=(30, 30, 30), line_spacing=2)
 
-    canvas.draw_line(20, 582, 1004, 582, (50, 50, 50), width=2)
+    canvas.draw_line(20, 686, 1004, 686, (50, 50, 50), width=2)
     
     # 5. Bottom Section: Left = Map, Right = Also On
     map_x = 16
-    map_y = 592
-    map_w = 460
-    map_h = 310
+    map_y = 694
+    map_w = 480
+    map_h = 216
     canvas.draw_rect(map_x, map_y, map_w, map_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
-    canvas.draw_string(map_x + 10, map_y + 8, "WHERE IT HAPPENED (GLOBAL HOTSPOTS)", scale=1, color=(20, 20, 20))
-    canvas.draw_line(map_x + 10, map_y + 22, map_x + map_w - 10, map_y + 22, (180, 175, 165), width=1)
+    canvas.draw_string(map_x + 10, map_y + 8, "WHERE IT HAPPENED", scale=2, color=(20, 20, 20))
+    canvas.draw_line(map_x + 10, map_y + 26, map_x + map_w - 10, map_y + 26, (180, 175, 165), width=1)
     
-    dots = [
-        ("Washington", 65, 60, "right"),
-        ("New York", 95, 85, "right"),
-        ("Nouakchott", 170, 170, "left"),
-        ("Berlin", 230, 50, "left"),
-        ("Kyiv", 270, 75, "right"),
-        ("Gaza", 285, 115, "right"),
-        ("Hormuz", 340, 135, "right"),
-        ("Beijing/Seoul", 390, 80, "left")
-    ]
-    
-    for gx_line in range(map_x + 20, map_x + map_w - 20, 35):
-        canvas.draw_line(gx_line, map_y + 30, gx_line, map_y + map_h - 20, (230, 225, 215), width=1)
-    for gy_line in range(map_y + 30, map_y + map_h - 20, 35):
+    for gx_line in range(map_x + 20, map_x + map_w - 20, 45):
+        canvas.draw_line(gx_line, map_y + 32, gx_line, map_y + map_h - 15, (230, 225, 215), width=1)
+    for gy_line in range(map_y + 32, map_y + map_h - 15, 32):
         canvas.draw_line(map_x + 20, gy_line, map_x + map_w - 20, gy_line, (230, 225, 215), width=1)
         
-    for name, dx, dy, align in dots:
-        px = map_x + dx
-        py = map_y + dy
-        canvas.draw_rect(px - 3, py - 3, 6, 6, fill_color=(180, 30, 30), border_color=(20, 20, 20), border_width=1)
-        if align == "left":
-            tx = px - len(name) * 8 - 6
-        else:
-            tx = px + 8
-        canvas.draw_string(tx, py - 4, name, scale=1, color=(40, 40, 40))
-
-    also_x = 486
-    also_y = 592
-    also_w = 522
-    also_h = 310
-    canvas.draw_rect(also_x, also_y, also_w, also_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
-    canvas.draw_string(also_x + 10, also_y + 8, "ALSO ON THURSDAY 3 DECEMBER 2026", scale=1, color=(20, 20, 20))
-    canvas.draw_line(also_x + 10, also_y + 22, also_x + also_w - 10, also_y + 22, (180, 175, 165), width=1)
-    
-    also_stories = [
-        ("[US] US shutdown looms Dec 11 without stopgap", "[EU] EU moves to fine Meta over user privacy"),
-        ("[ME] Yemen 'countdown to catastrophe' war/hunger", "[EU] Most EVs sold in EU not 'Made in EU'"),
-        ("[AM] Florida carries out 21st execution of 2026", "[AS] India parliament draw gerrymander scrutiny"),
-        ("[AS] Bangladesh Sheikh Hasina secret return date", "[EU] German embassy Kyiv damaged by drone")
+    # Map labels and dots: render label text first, then dot 6px after last character on same baseline
+    map_labels_dots = [
+        ("Washington", 18, 45),
+        ("Havana", 18, 80),
+        ("Banjul", 90, 115),
+        ("Geneva", 140, 45),
+        ("Vatican", 140, 75),
+        ("Kyiv", 220, 45),
+        ("Gaza", 220, 95),
+        ("Nairobi", 260, 135),
+        ("Hong Kong", 250, 110),
+        ("Riyadh", 330, 90),
+        ("Jakarta", 350, 165),
+        ("Pyongyang", 350, 50),
+        ("Sydney", 380, 185)
     ]
     
-    col_w = 245
+    for name, tx, ty in map_labels_dots:
+        canvas.draw_string(map_x + tx, map_y + ty, name, scale=1, color=(40, 40, 40))
+        text_w = len(name) * 8
+        dot_cx = map_x + tx + text_w + 6
+        dot_cy = map_y + ty + 3
+        canvas.draw_rect(dot_cx - 3, dot_cy - 3, 6, 6, fill_color=(180, 30, 30), border_color=(20, 20, 20), border_width=1)
+
+    also_x = 506
+    also_y = 694
+    also_w = 502
+    also_h = 216
+    canvas.draw_rect(also_x, also_y, also_w, also_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
+    # Header shortened to fit inside also_w with ample margin
+    canvas.draw_string(also_x + 10, also_y + 8, "ALSO ON 5 DECEMBER 2026", scale=2, color=(20, 20, 20))
+    canvas.draw_line(also_x + 10, also_y + 26, also_x + also_w - 10, also_y + 26, (180, 175, 165), width=1)
+    
+    also_stories = [
+        ("GLOBAL: Doha Forum opens — 126 countries debate wars, trade & AI.", "ASIA: Trump hints at possible meeting with Kim in Washington."),
+        ("EUROPE: Le Pen would revoke Palestinian state recognition.", "AMERICAS: Jet speeds over Havana; Cuba condemns violation."),
+        ("ASIA: India says 20 seafarers killed in M.E. conflicts.", "EUROPE: Macron urges firms to keep hiring youth despite AI."),
+        ("GLOBAL: WMO warns El Niño could continue into 2027.", "ASIA: Japan court recognizes overseas same-sex marriage."),
+        ("GLOBAL: World Soil Day marked worldwide.", "ASIA: Gukesh draws game 8 in Geneva, still trailing."),
+        ("AFRICA: Kenya's Ruto begins 10-day tour in 9 counties.", "OCEANIA: WBBL 2026 Final — Sydney Sixers face Perth Scorchers.")
+    ]
+    
+    col_w = 238
     ay = also_y + 32
     for item1, item2 in also_stories:
-        h1 = canvas.draw_wrapped_string(also_x + 10, ay, item1, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=2)
-        h2 = canvas.draw_wrapped_string(also_x + 265, ay, item2, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=2)
-        ay += max(h1, h2) + 8
+        h1 = canvas.draw_wrapped_string(also_x + 10, ay, item1, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=1)
+        h2 = canvas.draw_wrapped_string(also_x + 256, ay, item2, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=1)
+        ay += max(h1, h2) + 3
 
-    canvas.draw_line(20, 912, 1004, 912, (50, 50, 50), width=2)
+    canvas.draw_line(20, 914, 1004, 914, (50, 50, 50), width=2)
     
     # 6. Footer Section
-    footer_y = 922
-    footer_text1 = "DATE CHECK: Every story on this page happened, or was first reported, on Thursday 3 December 2026."
-    footer_text2 = "Sources: Reuters, AP, AFP, BBC, Al Jazeera, DW, Democracy Now!, NYT, FT, Euronews."
-    footer_text3 = "Stories are attributed, not stated as facts. Numbers are approximate. Designed for AI Judge Evaluation."
+    footer_y = 920
+    footer_text1 = "DATE CHECK: Every story on this page happened, or was first reported, on Saturday 5 December 2026."
+    footer_text2 = "Sources: Reuters, AP, AFP, BBC, Al Jazeera, The Manila Times, Jiji Press, BusinessMirror, Nation.africa, Africa Kompas, The West Australian. Errors not intentional."
+    footer_text3 = "Stories are attributed, not stated as facts. Numbers are approximate."
     
-    canvas.draw_string(20, footer_y, footer_text1, scale=1, color=(50, 50, 50))
-    canvas.draw_string(20, footer_y + 16, footer_text2, scale=1, color=(80, 80, 80))
-    canvas.draw_string(20, footer_y + 32, footer_text3, scale=1, color=(80, 80, 80))
+    canvas.draw_wrapped_string(20, footer_y, footer_text1, max_width=984, scale=1, color=(50, 50, 50), line_spacing=2)
+    canvas.draw_wrapped_string(20, footer_y + 20, footer_text2, max_width=984, scale=1, color=(80, 80, 80), line_spacing=2)
+    canvas.draw_wrapped_string(20, footer_y + 55, footer_text3, max_width=984, scale=1, color=(80, 80, 80), line_spacing=2)
     
     return canvas.pixels, 1024, 1024
 
