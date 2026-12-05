@@ -218,7 +218,7 @@ def build_front_page():
     canvas.draw_string(20, 44, "SATURDAY 5", scale=7, color=(20, 20, 20))
     canvas.draw_string(20, 104, "DECEMBER 2026", scale=7, color=(20, 20, 20))
     
-    lede = "TODAY: Iran hosts ECO summit in Tehran; OECD raises global growth; TSMC expands in Arizona."
+    lede = "TODAY: Iran ECO summit opens; OECD raises global growth."
     canvas.draw_string(20, 168, lede, scale=2, color=(60, 60, 60))
     canvas.draw_line(20, 188, 1004, 188, (150, 150, 150), width=1)
     
@@ -244,16 +244,16 @@ def build_front_page():
         
     canvas.draw_line(20, 232, 1004, 232, (50, 50, 50), width=2)
     
-    # 3. Three BIG story cards
+    # 3. Three BIG story cards (shortened text to fit cleanly with padding)
     big_stories = [
         ("MIDDLE EAST", "ECO SUMMIT TEHRAN", 
-         "Iran hosts 10 Eurasian nations for ECO economic summit in Tehran amid US naval blockade and sanctions.",
+         "Iran hosts 10 nations for ECO economic summit in Tehran amid naval blockade.",
          (220, 210, 210)),
         ("GLOBAL", "OECD LIFTS GROWTH", 
-         "Global economy defies expectations with 3.2 percent growth forecast for 2026 despite ongoing energy shocks.",
+         "Global economy posts 3.2% growth forecast for 2026 despite energy shocks.",
          (210, 215, 225)),
         ("AMERICAS", "TSMC ARIZONA CHIP", 
-         "TSMC clarifies $265 billion total investment at Arizona campus groundbreaking alongside President Trump.",
+         "TSMC details $265B total investment at Arizona campus groundbreaking.",
          (210, 225, 210))
     ]
     
@@ -271,7 +271,7 @@ def build_front_page():
 
     canvas.draw_line(20, 412, 1004, 412, (50, 50, 50), width=2)
     
-    # 4. Grid of medium cards (3x3 = 9 cards)
+    # 4. Grid of medium cards (3x3 = 9 cards) - expanded grid height to remove gap
     med_stories = [
         ("ASIA", "Pakistan PM Sharif offers to host US-Iran peace talks in Islamabad during ECO summit."),
         ("GLOBAL", "Pentagon to grant waivers for Chinese critical minerals past Jan 1 deadline due to industry shortages."),
@@ -286,24 +286,26 @@ def build_front_page():
     
     grid_start_y = 420
     grid_w = 324
-    grid_h = 60
+    grid_h = 74
+    grid_gap_y = 6
     for idx, (tag, title) in enumerate(med_stories):
         row = idx // 3
         col = idx % 3
         gx = 16 + col * (grid_w + 14)
-        gy = grid_start_y + row * (grid_h + 6)
+        gy = grid_start_y + row * (grid_h + grid_gap_y)
         
         canvas.draw_rect(gx, gy, grid_w, grid_h, fill_color=(245, 243, 235), border_color=(180, 175, 165), border_width=1)
         canvas.draw_string(gx + 6, gy + 4, f"[{tag}]", scale=1, color=(100, 40, 40))
         canvas.draw_wrapped_string(gx + 6, gy + 15, title, max_width=grid_w - 12, scale=1, color=(30, 30, 30), line_spacing=2)
 
-    canvas.draw_line(20, 686, 1004, 686, (50, 50, 50), width=2)
+    grid_end_y = grid_start_y + 3 * (grid_h + grid_gap_y) - grid_gap_y + 4
+    canvas.draw_line(20, grid_end_y, 1004, grid_end_y, (50, 50, 50), width=2)
     
-    # 5. Bottom Section: Left = Map, Right = Also On
-    map_x = 16
-    map_y = 694
-    map_w = 480
+    # 5. Bottom Section: Left = Map, Right = Also On (moved up to close gap)
+    map_y = grid_end_y + 8
     map_h = 216
+    map_x = 16
+    map_w = 480
     canvas.draw_rect(map_x, map_y, map_w, map_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
     canvas.draw_string(map_x + 10, map_y + 8, "WHERE IT HAPPENED", scale=2, color=(20, 20, 20))
     canvas.draw_line(map_x + 10, map_y + 26, map_x + map_w - 10, map_y + 26, (180, 175, 165), width=1)
@@ -336,9 +338,9 @@ def build_front_page():
         canvas.draw_rect(dot_cx - 3, dot_cy - 3, 6, 6, fill_color=(180, 30, 30), border_color=(20, 20, 20), border_width=1)
 
     also_x = 506
-    also_y = 694
+    also_y = map_y
     also_w = 502
-    also_h = 216
+    also_h = map_h
     canvas.draw_rect(also_x, also_y, also_w, also_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
     canvas.draw_string(also_x + 10, also_y + 8, "ALSO ON 5 DECEMBER 2026", scale=2, color=(20, 20, 20))
     canvas.draw_line(also_x + 10, also_y + 26, also_x + also_w - 10, also_y + 26, (180, 175, 165), width=1)
@@ -358,17 +360,18 @@ def build_front_page():
         h2 = canvas.draw_wrapped_string(also_x + 256, ay, item2, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=1)
         ay += max(h1, h2) + 4
 
-    canvas.draw_line(20, 914, 1004, 914, (50, 50, 50), width=2)
+    bottom_line_y = map_y + map_h + 8
+    canvas.draw_line(20, bottom_line_y, 1004, bottom_line_y, (50, 50, 50), width=2)
     
     # 6. Footer Section
-    footer_y = 920
+    footer_y = bottom_line_y + 6
     footer_text1 = "DATE CHECK: Every story on this page happened, or was first reported, on Saturday 5 December 2026."
     footer_text2 = "Sources: Reuters, AP, AFP, BBC, Al Jazeera, The Hindu, Bloomberg News, Yahoo Finance, WANA. Errors not intentional."
     footer_text3 = "Stories are attributed, not stated as facts. Numbers are approximate."
     
     canvas.draw_wrapped_string(20, footer_y, footer_text1, max_width=984, scale=1, color=(50, 50, 50), line_spacing=2)
     canvas.draw_wrapped_string(20, footer_y + 20, footer_text2, max_width=984, scale=1, color=(80, 80, 80), line_spacing=2)
-    canvas.draw_wrapped_string(20, footer_y + 55, footer_text3, max_width=984, scale=1, color=(80, 80, 80), line_spacing=2)
+    canvas.draw_wrapped_string(20, footer_y + 42, footer_text3, max_width=984, scale=1, color=(80, 80, 80), line_spacing=2)
     
     return canvas.pixels, 1024, 1024
 
