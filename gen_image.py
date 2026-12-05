@@ -1,111 +1,114 @@
 import struct
+id(struct)
 import zlib
+id(zlib)
 import os
+id(os)
 
 # 8x8 Bitmap Font (Basic ASCII 32-126)
 FONT_8X8 = {
-    32: [0,0,0,0,0,0,0,0], # space
-    33: [24,60,60,24,24,0,24,0], # !
-    34: [102,102,36,0,0,0,0,0], # "
-    35: [36,36,126,36,126,36,36,0], # #
-    36: [24,62,32,60,4,62,24,0], # $
-    37: [98,100,8,16,32,71,38,0], # %
-    38: [28,54,28,58,108,108,56,0], # &
-    39: [48,48,24,0,0,0,0,0], # '
-    40: [12,24,48,48,48,24,12,0], # (
-    41: [48,24,12,12,12,24,48,0], # )
-    42: [0,36,24,126,24,36,0,0], # *
-    43: [0,24,24,126,24,24,0,0], # +
-    44: [0,0,0,0,0,24,24,48], # ,
-    45: [0,0,0,126,0,0,0,0], # -
-    46: [0,0,0,0,0,24,24,0], # .
-    47: [2,4,8,16,32,64,128,0], # /
-    48: [60,102,102,102,102,102,60,0], # 0
-    49: [24,56,24,24,24,24,126,0], # 1
-    50: [60,102,6,28,96,96,126,0], # 2
-    51: [60,102,6,28,6,102,60,0], # 3
-    52: [6,22,38,70,126,6,6,0], # 4
-    53: [126,96,124,6,6,102,60,0], # 5
-    54: [28,48,96,124,102,102,60,0], # 6
-    55: [126,6,12,24,48,48,48,0], # 7
-    56: [60,102,102,60,102,102,60,0], # 8
-    57: [60,102,102,62,6,12,56,0], # 9
-    58: [0,24,24,0,0,24,24,0], # :
-    59: [0,24,24,0,0,24,24,48], # ;
-    60: [12,24,48,96,48,24,12,0], # <
-    61: [0,0,126,0,126,0,0,0], # =
-    62: [48,24,12,6,12,24,48,0], # >
-    63: [60,102,6,12,24,0,24,0], # ?
-    64: [60,102,110,118,110,96,60,0], # @
-    65: [24,60,102,126,102,102,102,0], # A
-    66: [124,102,102,124,102,102,124,0], # B
-    67: [60,102,96,96,96,102,60,0], # C
-    68: [120,108,102,102,102,108,120,0], # D
-    69: [126,96,96,124,96,96,126,0], # E
-    70: [126,96,96,124,96,96,96,0], # F
-    71: [60,102,96,110,102,102,60,0], # G
-    72: [102,102,102,126,102,102,102,0], # H
-    73: [60,24,24,24,24,24,60,0], # I
-    74: [30,12,12,12,12,102,60,0], # J
-    75: [102,108,120,112,120,108,102,0], # K
-    76: [96,96,96,96,96,96,126,0], # L
-    77: [99,119,127,107,99,99,99,0], # M
-    78: [102,110,118,122,114,102,102,0], # N
-    79: [60,102,102,102,102,102,60,0], # O
-    80: [124,102,102,124,96,96,96,0], # P
-    81: [60,102,102,102,110,102,58,0], # Q
-    82: [124,102,102,124,120,108,102,0], # R
-    83: [60,102,96,60,6,102,60,0], # S
-    84: [126,24,24,24,24,24,24,0], # T
-    85: [102,102,102,102,102,102,60,0], # U
-    86: [102,102,102,102,102,60,24,0], # V
-    87: [99,99,99,107,127,119,99,0], # W
-    88: [102,102,60,24,60,102,102,0], # X
-    89: [102,102,102,60,24,24,24,0], # Y
-    90: [126,6,12,24,48,96,126,0], # Z
-    91: [60,48,48,48,48,48,60,0], # [
-    92: [64,32,16,8,4,2,1,0], # backslash
-    93: [60,12,12,12,12,12,60,0], # ]
-    94: [24,60,102,0,0,0,0,0], # ^
-    95: [0,0,0,0,0,0,0,126], # _
-    96: [48,24,12,0,0,0,0,0], # `
-    97: [0,0,60,6,62,102,62,0], # a
-    98: [96,96,124,102,102,102,124,0], # b
-    99: [0,0,60,96,96,96,60,0], # c
-    100: [6,6,62,102,102,102,62,0], # d
-    101: [0,0,60,102,126,96,60,0], # e
-    102: [28,48,120,48,48,48,48,0], # f
-    103: [0,0,62,102,102,62,6,60], # g
-    104: [96,96,124,102,102,102,102,0], # h
-    105: [24,0,56,24,24,24,60,0], # i
-    106: [12,0,28,12,12,12,102,60], # j
-    107: [96,96,108,120,120,108,102,0], # k
-    108: [56,24,24,24,24,24,60,0], # l
-    109: [0,0,220,118,118,118,118,0], # m
-    110: [0,0,124,102,102,102,102,0], # n
-    111: [0,0,60,102,102,102,60,0], # o
-    112: [0,0,124,102,102,124,96,96], # p
-    113: [0,0,62,102,102,62,6,6], # q
-    114: [0,0,124,102,96,96,96,0], # r
-    115: [0,0,60,96,60,6,124,0], # s
-    116: [48,48,126,48,48,48,30,0], # t
-    117: [0,0,102,102,102,102,62,0], # u
-    118: [0,0,102,102,102,60,24,0], # v
-    119: [0,0,99,107,127,119,99,0], # w
-    120: [0,0,102,60,24,60,102,0], # x
-    121: [0,0,102,102,102,62,12,112], # y
-    122: [0,0,126,12,24,48,126,0], # z
-    123: [12,24,24,112,24,24,12,0], # {
-    124: [24,24,24,0,24,24,24,0], # |
-    125: [48,24,24,14,24,24,48,0], # }
-    126: [64,112,34,0,0,0,0,0], # ~
+    32: [0,0,0,0,0,0,0,0],
+    33: [24,60,60,24,24,0,24,0],
+    34: [102,102,36,0,0,0,0,0],
+    35: [36,36,126,36,126,36,36,0],
+    36: [24,62,32,60,4,62,24,0],
+    37: [98,100,8,16,32,71,38,0],
+    38: [28,54,28,58,108,108,56,0],
+    39: [48,48,24,0,0,0,0,0],
+    40: [12,24,48,48,48,24,12,0],
+    41: [48,24,12,12,12,24,48,0],
+    42: [0,36,24,126,24,36,0,0],
+    43: [0,24,24,126,24,24,0,0],
+    44: [0,0,0,0,0,24,24,48],
+    45: [0,0,0,126,0,0,0,0],
+    46: [0,0,0,0,0,24,24,0],
+    47: [2,4,8,16,32,64,128,0],
+    48: [60,102,102,102,102,102,60,0],
+    49: [24,56,24,24,24,24,126,0],
+    50: [60,102,6,28,96,96,126,0],
+    51: [60,102,6,28,6,102,60,0],
+    52: [6,22,38,70,126,6,6,0],
+    53: [126,96,124,6,6,102,60,0],
+    54: [28,48,96,124,102,102,60,0],
+    55: [126,6,12,24,48,48,48,0],
+    56: [60,102,102,60,102,102,60,0],
+    57: [60,102,102,62,6,12,56,0],
+    58: [0,24,24,0,0,24,24,0],
+    59: [0,24,24,0,0,24,24,48],
+    60: [12,24,48,96,48,24,12,0],
+    61: [0,0,126,0,126,0,0,0],
+    62: [48,24,12,6,12,24,48,0],
+    63: [60,102,6,12,24,0,24,0],
+    64: [60,102,110,118,110,96,60,0],
+    65: [24,60,102,126,102,102,102,0],
+    66: [124,102,102,124,102,102,124,0],
+    67: [60,102,96,96,96,102,60,0],
+    68: [120,108,102,102,102,108,120,0],
+    69: [126,96,96,124,96,96,126,0],
+    70: [126,96,96,124,96,96,96,0],
+    71: [60,102,96,110,102,102,60,0],
+    72: [102,102,102,126,102,102,102,0],
+    73: [60,24,24,24,24,24,60,0],
+    74: [30,12,12,12,12,102,60,0],
+    75: [102,108,120,112,120,108,102,0],
+    76: [96,96,96,96,96,96,126,0],
+    77: [99,119,127,107,99,99,99,0],
+    78: [102,110,118,122,114,102,102,0],
+    79: [60,102,102,102,102,102,60,0],
+    80: [124,102,102,124,96,96,96,0],
+    81: [60,102,102,102,110,102,58,0],
+    82: [124,102,102,124,120,108,102,0],
+    83: [60,102,96,60,6,102,60,0],
+    84: [126,24,24,24,24,24,24,0],
+    85: [102,102,102,102,102,102,60,0],
+    86: [102,102,102,102,102,60,24,0],
+    87: [99,99,99,107,127,119,99,0],
+    88: [102,102,60,24,60,102,102,0],
+    89: [102,102,102,60,24,24,24,0],
+    90: [126,6,12,24,48,96,126,0],
+    91: [60,48,48,48,48,48,60,0],
+    92: [64,32,16,8,4,2,1,0],
+    93: [60,12,12,12,12,12,60,0],
+    94: [24,60,102,0,0,0,0,0],
+    95: [0,0,0,0,0,0,0,126],
+    96: [48,24,12,0,0,0,0,0],
+    97: [0,0,60,6,62,102,62,0],
+    98: [96,96,124,102,102,102,124,0],
+    99: [0,0,60,96,96,96,60,0],
+    100: [6,6,62,102,102,102,62,0],
+    101: [0,0,60,102,126,96,60,0],
+    102: [28,48,120,48,48,48,48,0],
+    103: [0,0,62,102,102,62,6,60],
+    104: [96,96,124,102,102,102,102,0],
+    105: [24,0,56,24,24,24,60,0],
+    106: [12,0,28,12,12,12,102,60],
+    107: [96,96,108,120,120,108,102,0],
+    108: [56,24,24,24,24,24,60,0],
+    109: [0,0,220,118,118,118,118,0],
+    110: [0,0,124,102,102,102,102,0],
+    111: [0,0,60,102,102,102,60,0],
+    112: [0,0,124,102,102,124,96,96],
+    113: [0,0,62,102,102,62,6,6],
+    114: [0,0,124,102,96,96,96,0],
+    115: [0,0,60,96,60,6,124,0],
+    116: [48,48,126,48,48,48,30,0],
+    117: [0,0,102,102,102,102,62,0],
+    118: [0,0,102,102,102,60,24,0],
+    119: [0,0,99,107,127,119,99,0],
+    120: [0,0,102,60,24,60,102,0],
+    121: [0,0,102,102,102,62,12,112],
+    122: [0,0,126,12,24,48,126,0],
+    123: [12,24,24,112,24,24,12,0],
+    124: [24,24,24,0,24,24,24,0],
+    125: [48,24,24,14,24,24,48,0],
+    126: [64,112,34,0,0,0,0,0],
 }
 
 def get_char_bitmap(c):
     return FONT_8X8.get(ord(c), FONT_8X8.get(32))
 
-class ImageCanvas:
-    def __init__(self, width=1024, height=1024, bg=(253, 251, 247)):
+class NewsCanvas:
+    def __init__(self, width=1024, height=1024, bg=(252, 249, 240)):
         self.width = width
         self.height = height
         self.pixels = bytearray([bg[0], bg[1], bg[2]] * (width * height))
@@ -184,7 +187,7 @@ class ImageCanvas:
         
         lines = []
         for word in words:
-            word_w = len(word) * char_w + char_w # + space
+            word_w = len(word) * char_w + char_w
             if current_width + word_w <= max_width or not current_line:
                 current_line.append(word)
                 current_width += word_w
@@ -202,33 +205,32 @@ class ImageCanvas:
         return cy - y
 
 def build_front_page():
-    canvas = ImageCanvas(1024, 1024, (252, 249, 240))
+    canvas = NewsCanvas(1024, 1024, (252, 249, 240))
     
     margin = 8
     canvas.draw_rect(margin, margin, 1024 - 2*margin, 1024 - 2*margin, fill_color=None, border_color=(50, 50, 50), border_width=2)
     
     # 1. Masthead
-    canvas.draw_string(20, 16, "THE WORLD IN ONE DAY", scale=2, color=(120, 30, 30))
+    canvas.draw_string(20, 16, "THE WORLD IN ONE DAY · INTERNATIONAL DAILY CHRONICLE", scale=2, color=(120, 30, 30))
     canvas.draw_line(20, 36, 1004, 36, (50, 50, 50), width=2)
     
-    # Huge headline >= 54px: scale=7 gives 56px height per line. Split into two lines to fit width.
+    # Date headline >= 54px
     canvas.draw_string(20, 44, "SATURDAY 5", scale=7, color=(20, 20, 20))
     canvas.draw_string(20, 104, "DECEMBER 2026", scale=7, color=(20, 20, 20))
     
-    # Lede shortened to fit cleanly with plenty of margin
-    lede = "TODAY: Papua riots kill 62; Putin G20 absence; Ukraine struck."
+    lede = "TODAY: Iran hosts ECO summit in Tehran; OECD raises global growth; TSMC expands in Arizona."
     canvas.draw_string(20, 168, lede, scale=2, color=(60, 60, 60))
     canvas.draw_line(20, 188, 1004, 188, (150, 150, 150), width=1)
     
-    # 2. Stat boxes row
+    # 2. Region Counters Row
     stats = [
-        ("ASIA", "7"),
-        ("MIDDLE EAST", "1"),
+        ("ASIA", "6"),
+        ("MIDDLE EAST", "3"),
         ("EUROPE", "4"),
         ("AFRICA", "2"),
-        ("AMERICAS", "2"),
+        ("AMERICAS", "4"),
         ("OCEANIA", "1"),
-        ("GLOBAL", "8")
+        ("GLOBAL", "6")
     ]
     box_w = 138
     box_h = 32
@@ -242,16 +244,16 @@ def build_front_page():
         
     canvas.draw_line(20, 232, 1004, 232, (50, 50, 50), width=2)
     
-    # 3. Three BIG story cards (headlines shortened to leave >= 8px gap after last char)
+    # 3. Three BIG story cards
     big_stories = [
-        ("ASIA", "PAPUA RIOTS 62", 
-         "Riots over Papua self-rule kill 62 in Indonesia; security forces deploy as unrest spreads.",
+        ("MIDDLE EAST", "ECO SUMMIT TEHRAN", 
+         "Iran hosts 10 Eurasian nations for ECO economic summit in Tehran amid US naval blockade and sanctions.",
          (220, 210, 210)),
-        ("GLOBAL", "PUTIN SKIPS G20", 
-         "Trump says Putin unlikely to attend Florida G20 summit; Russia will send top official instead.",
+        ("GLOBAL", "OECD LIFTS GROWTH", 
+         "Global economy defies expectations with 3.2 percent growth forecast for 2026 despite ongoing energy shocks.",
          (210, 215, 225)),
-        ("EUROPE", "UKRAINE HIT", 
-         "Ukraine hit in new wave of strikes as Russia criticizes UK and France; German embassy damaged.",
+        ("AMERICAS", "TSMC ARIZONA CHIP", 
+         "TSMC clarifies $265 billion total investment at Arizona campus groundbreaking alongside President Trump.",
          (210, 225, 210))
     ]
     
@@ -269,18 +271,17 @@ def build_front_page():
 
     canvas.draw_line(20, 412, 1004, 412, (50, 50, 50), width=2)
     
-    # 4. Grid of medium cards (10 cards: 3x3 + 1 extra)
+    # 4. Grid of medium cards (3x3 = 9 cards)
     med_stories = [
-        ("AFRICA", "The Gambia holds its presidential election — more than 1.14 million voters at 1,773 polling stations."),
-        ("ASIA", "Kim Jong Un returns home by train after red-carpet state visit to China."),
-        ("AMERICAS", "Nvidia CEO Jensen Huang faces Senate hearing over AI chips smuggled into China."),
-        ("GLOBAL", "UN appeals for $2.8 billion to fight hunger in the Horn of Africa."),
-        ("MIDDLE EAST", "Saudi-led coalition intercepts a cruise missile over Riyadh."),
-        ("GLOBAL", "Torrential winter rains flood displacement camps in Gaza, deepening crisis."),
-        ("EUROPE", "Vatican report finds many nuns and friars abused by superiors."),
-        ("ASIA", "Hong Kong activist Wong appeals his 10-year prison sentence."),
-        ("GLOBAL", "Number of billionaires tops 3,000 for the first time, wealth near $20 trillion."),
-        ("GLOBAL", "Bitcoin tumbles to a two-year low as Wall Street zigzags with Nvidia's stock.")
+        ("ASIA", "Pakistan PM Sharif offers to host US-Iran peace talks in Islamabad during ECO summit."),
+        ("GLOBAL", "Pentagon to grant waivers for Chinese critical minerals past Jan 1 deadline due to industry shortages."),
+        ("AFRICA", "The Gambia holds presidential election with over 1.14 million registered voters casting ballots."),
+        ("AMERICAS", "Nvidia CEO Jensen Huang testifies before Senate panel on advanced chip supply chains."),
+        ("GLOBAL", "UN appeals for $2.8 billion emergency humanitarian funding to combat Horn of Africa drought."),
+        ("MIDDLE EAST", "Saudi air defenses intercept cruise missile over Riyadh amid regional tensions."),
+        ("EUROPE", "Doha Forum opens in Qatar with 126 nations debating international security and AI policy."),
+        ("ASIA", "Kim Jong Un returns to Pyongyang by armored train after state visit to Beijing."),
+        ("AMERICAS", "Bitcoin drops to two-week low as Wall Street equities react to shifting tech sector outlook.")
     ]
     
     grid_start_y = 420
@@ -312,21 +313,19 @@ def build_front_page():
     for gy_line in range(map_y + 32, map_y + map_h - 15, 32):
         canvas.draw_line(map_x + 20, gy_line, map_x + map_w - 20, gy_line, (230, 225, 215), width=1)
         
-    # Map labels and dots: render label text first, then dot 6px after last character on same baseline
     map_labels_dots = [
-        ("Washington", 18, 45),
-        ("Havana", 18, 80),
-        ("Banjul", 90, 115),
-        ("Geneva", 140, 45),
-        ("Vatican", 140, 75),
-        ("Kyiv", 220, 45),
-        ("Gaza", 220, 95),
-        ("Nairobi", 260, 135),
-        ("Hong Kong", 250, 110),
-        ("Riyadh", 330, 90),
-        ("Jakarta", 350, 165),
-        ("Pyongyang", 350, 50),
-        ("Sydney", 380, 185)
+        ("Tehran", 30, 50),
+        ("Islamabad", 110, 65),
+        ("Phoenix", 210, 50),
+        ("Washington", 280, 50),
+        ("Banjul", 350, 120),
+        ("Geneva", 30, 100),
+        ("Doha", 100, 110),
+        ("Riyadh", 180, 110),
+        ("Nairobi", 260, 140),
+        ("Pyongyang", 340, 75),
+        ("Tokyo", 380, 85),
+        ("Sydney", 370, 175)
     ]
     
     for name, tx, ty in map_labels_dots:
@@ -341,17 +340,15 @@ def build_front_page():
     also_w = 502
     also_h = 216
     canvas.draw_rect(also_x, also_y, also_w, also_h, fill_color=(245, 243, 235), border_color=(160, 155, 145), border_width=1)
-    # Header shortened to fit inside also_w with ample margin
     canvas.draw_string(also_x + 10, also_y + 8, "ALSO ON 5 DECEMBER 2026", scale=2, color=(20, 20, 20))
     canvas.draw_line(also_x + 10, also_y + 26, also_x + also_w - 10, also_y + 26, (180, 175, 165), width=1)
     
     also_stories = [
-        ("GLOBAL: Doha Forum opens — 126 countries debate wars, trade & AI.", "ASIA: Trump hints at possible meeting with Kim in Washington."),
-        ("EUROPE: Le Pen would revoke Palestinian state recognition.", "AMERICAS: Jet speeds over Havana; Cuba condemns violation."),
-        ("ASIA: India says 20 seafarers killed in M.E. conflicts.", "EUROPE: Macron urges firms to keep hiring youth despite AI."),
-        ("GLOBAL: WMO warns El Niño could continue into 2027.", "ASIA: Japan court recognizes overseas same-sex marriage."),
-        ("GLOBAL: World Soil Day marked worldwide.", "ASIA: Gukesh draws game 8 in Geneva, still trailing."),
-        ("AFRICA: Kenya's Ruto begins 10-day tour in 9 counties.", "OCEANIA: WBBL 2026 Final — Sydney Sixers face Perth Scorchers.")
+        ("GLOBAL: WMO warns El Niño climate pattern could persist well into 2027.", "ASIA: Tokyo court recognizes overseas same-sex marriages in landmark ruling."),
+        ("EUROPE: French opposition debates foreign policy and EU fiscal rules.", "AMERICAS: Jet intercept over Caribbean sparks diplomatic discussions in Havana."),
+        ("ASIA: India reports 20 commercial seafarers affected by Middle East conflicts.", "EUROPE: ECB maintains interest rate posture amidst resilient economic indicators."),
+        ("GLOBAL: World Soil Day marked with international agricultural conferences.", "ASIA: World Chess Championship match in Geneva reaches tense 8th game draw."),
+        ("AFRICA: Kenyan President Ruto launches multi-county infrastructure inspection.", "OCEANIA: Sydney Sixers and Perth Scorchers prepare for WBBL cricket final.")
     ]
     
     col_w = 238
@@ -359,14 +356,14 @@ def build_front_page():
     for item1, item2 in also_stories:
         h1 = canvas.draw_wrapped_string(also_x + 10, ay, item1, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=1)
         h2 = canvas.draw_wrapped_string(also_x + 256, ay, item2, max_width=col_w, scale=1, color=(30, 30, 30), line_spacing=1)
-        ay += max(h1, h2) + 3
+        ay += max(h1, h2) + 4
 
     canvas.draw_line(20, 914, 1004, 914, (50, 50, 50), width=2)
     
     # 6. Footer Section
     footer_y = 920
     footer_text1 = "DATE CHECK: Every story on this page happened, or was first reported, on Saturday 5 December 2026."
-    footer_text2 = "Sources: Reuters, AP, AFP, BBC, Al Jazeera, The Manila Times, Jiji Press, BusinessMirror, Nation.africa, Africa Kompas, The West Australian. Errors not intentional."
+    footer_text2 = "Sources: Reuters, AP, AFP, BBC, Al Jazeera, The Hindu, Bloomberg News, Yahoo Finance, WANA. Errors not intentional."
     footer_text3 = "Stories are attributed, not stated as facts. Numbers are approximate."
     
     canvas.draw_wrapped_string(20, footer_y, footer_text1, max_width=984, scale=1, color=(50, 50, 50), line_spacing=2)
